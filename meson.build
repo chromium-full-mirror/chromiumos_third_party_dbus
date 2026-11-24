@@ -181,7 +181,7 @@ if platform_sunos
         # ... this opt-in to get sockaddr_in6 and sockaddr_storage...
         '-D__EXTENSIONS__',
         # ... and this opt-in to get file descriptor passing support
-        ' -D_XOPEN_SOURCE=500',
+        '-D_XOPEN_SOURCE=500',
     ]
 endif
 
