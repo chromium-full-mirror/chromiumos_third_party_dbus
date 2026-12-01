@@ -2467,9 +2467,7 @@ bus_transaction_send (BusTransaction *transaction,
   DBusList *link;
 
   _dbus_verbose ("  trying to add %s interface=%s member=%s error=%s to transaction%s\n",
-                 dbus_message_get_type (message) == DBUS_MESSAGE_TYPE_ERROR ? "error" :
-                 dbus_message_get_reply_serial (message) != 0 ? "reply" :
-                 "message",
+                 dbus_message_type_to_string (dbus_message_get_type (message)),
                  dbus_message_get_interface (message) ?
                  dbus_message_get_interface (message) : "(unset)",
                  dbus_message_get_member (message) ?
