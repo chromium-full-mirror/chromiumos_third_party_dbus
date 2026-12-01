@@ -2119,6 +2119,10 @@ check_pending_reply_data_free (void *data)
 /*
  * Check whether a reply is allowed, remove BusPendingReply
  * if so, return TRUE if so.
+ *
+ * Returns FALSE without setting error if the message is not an expected reply.
+ *
+ * Returns FALSE with the error set if processing fails, for example on OOM.
  */
 dbus_bool_t
 bus_connections_check_reply (BusConnections *connections,
