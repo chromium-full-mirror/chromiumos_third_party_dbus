@@ -47,6 +47,7 @@
 #include <dbus/dbus-hash.h>
 #include <dbus/dbus-credentials.h>
 #include <dbus/dbus-internals.h>
+#include <dbus/dbus-message-internal.h>
 #include <dbus/dbus-server-protected.h>
 
 #ifdef DBUS_CYGWIN
@@ -1765,6 +1766,8 @@ bus_context_check_security_policy (BusContext     *context,
 
           /* Fill in requested_reply variable with TRUE if this is a
            * reply and the reply was pending.
+           * Note that signals and method calls can have a REPLY_SERIAL too,
+           * but they never count as requested replies.
            */
           if (dbus_message_get_reply_serial (message) != 0)
             {
@@ -1784,6 +1787,10 @@ bus_context_check_security_policy (BusContext     *context,
                       return FALSE;
                     }
                 }
+
+              /* If the message is not of a type that's intended to be a reply,
+               * then it never counts as a requested reply. */
+              _dbus_assert ((!requested_reply) || _dbus_message_has_reply_type (message));
             }
         }
       else
@@ -1869,7 +1876,7 @@ bus_context_check_security_policy (BusContext     *context,
        * requested reply as bus driver won't send bogus ones
        */
       if (addressed_recipient == proposed_recipient /* not eavesdropping */ &&
-          dbus_message_get_reply_serial (message) != 0)
+          _dbus_message_has_reply_type (message))
         requested_reply = TRUE;
     }
 
