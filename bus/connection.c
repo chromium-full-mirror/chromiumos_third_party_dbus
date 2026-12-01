@@ -39,6 +39,7 @@
 #include <dbus/dbus-hash.h>
 #include <dbus/dbus-timeout.h>
 #include <dbus/dbus-connection-internal.h>
+#include <dbus/dbus-message-internal.h>
 #include <dbus/dbus-internals.h>
 
 /* Trim executed commands to this length; we want to keep logs readable */
@@ -2167,7 +2168,10 @@ bus_connections_check_reply (BusConnections *connections,
   _dbus_assert (sending_reply != NULL);
   _dbus_assert (receiving_reply != NULL);
 
-  reply_serial = dbus_message_get_reply_serial (reply);
+  reply_serial = _dbus_message_get_reply_serial_if_reply (reply);
+
+  if (reply_serial == 0)
+    return FALSE;
 
   link = bus_expire_list_get_first_link (connections->pending_replies);
   while (link != NULL)
