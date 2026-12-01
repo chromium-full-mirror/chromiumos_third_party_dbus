@@ -303,6 +303,7 @@ test_call (Fixture *f,
   GQueue replies[2] = { G_QUEUE_INIT, G_QUEUE_INIT };
   DBusMessage *incoming;
   DBusMessage *reply;
+  DBusMessage *forgery;
   DBusPendingCall *pcs[2];
   const char *str;
   dbus_bool_t ok;
@@ -337,8 +338,27 @@ test_call (Fixture *f,
 
   g_assert_cmpuint (g_queue_get_length (&f->messages), ==, 2);
 
+  /* Reply to first method call with a success reply,
+   * but first try to forge a reply that is a unicast signal */
   incoming = g_queue_pop_head (&f->messages);
   g_assert_cmpstr (dbus_message_get_member (incoming), ==, "GetFirst");
+
+  g_test_message ("Trying to send forged reply as signal");
+  forgery = dbus_message_new_signal ("/", "com.example.Evil", "ForgedReply");
+  g_assert_nonnull (forgery);
+  dbus_message_set_destination (forgery, ":left");
+  dbus_message_set_reply_serial (forgery, serials[0]);
+  str = "forgery!";
+
+  if (!dbus_message_append_args (forgery,
+                                 DBUS_TYPE_STRING, &str,
+                                 DBUS_TYPE_INVALID) ||
+      !dbus_connection_send (f->right_client_conn, forgery, NULL))
+    g_error ("OOM");
+
+  dbus_clear_message (&forgery);
+
+  /* Now send the legitimate reply */
   g_test_message ("Replying to first method call with success");
   str = "first reply";
   reply = dbus_message_new_method_return (incoming);
@@ -403,6 +423,9 @@ test_call (Fixture *f,
   g_assert_true (ok);
   g_assert_cmpstr (str, ==, "second error");
   dbus_clear_message (&reply);
+
+  dbus_clear_pending_call (&pcs[0]);
+  dbus_clear_pending_call (&pcs[1]);
 
   g_test_message ("There should be no extraneous messages");
   g_assert_cmpint (g_queue_get_length (&f->messages), ==, 0);
