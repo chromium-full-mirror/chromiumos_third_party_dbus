@@ -1219,6 +1219,9 @@ _dbus_message_get_reply_serial_if_reply (DBusMessage *message)
 /**
  * Returns the serial that the message is a reply to or 0 if none.
  *
+ * Note that this does not check that the message is actually a reply. It is
+ * recommended to also check the message’s type before using the reply serial.
+ *
  * @param message the message
  * @returns the reply serial
  */
