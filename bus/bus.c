@@ -1774,18 +1774,12 @@ bus_context_check_security_policy (BusContext     *context,
               if (proposed_recipient != NULL /* not to the bus driver */ &&
                   addressed_recipient == proposed_recipient /* not eavesdropping */)
                 {
-                  DBusError error2;
-
-                  dbus_error_init (&error2);
-                  requested_reply = bus_connections_check_reply (bus_connection_get_connections (sender),
-                                                                 transaction,
-                                                                 sender, addressed_recipient, message,
-                                                                 &error2);
-                  if (dbus_error_is_set (&error2))
-                    {
-                      dbus_move_error (&error2, error);
-                      return FALSE;
-                    }
+                  if (!bus_connections_check_reply (bus_connection_get_connections (sender),
+                                                    transaction,
+                                                    sender, addressed_recipient, message,
+                                                    &requested_reply,
+                                                    error))
+                    return FALSE;
                 }
 
               /* If the message is not of a type that's intended to be a reply,

@@ -70,6 +70,7 @@ dbus_bool_t     bus_connections_check_reply       (BusConnections               
                                                    DBusConnection               *sending_reply,
                                                    DBusConnection               *receiving_reply,
                                                    DBusMessage                  *reply,
+                                                   dbus_bool_t                  *out_requested_reply,
                                                    DBusError                    *error);
 
 dbus_bool_t     bus_connection_mark_stamp         (DBusConnection               *connection);

@@ -2151,11 +2151,13 @@ check_pending_reply_data_free (void *data)
 
 /*
  * Check whether a reply is allowed, remove BusPendingReply
- * if so, return TRUE if so.
+ * if so, sets out_requested_reply to TRUE.
  *
- * Returns FALSE without setting error if the message is not an expected reply.
+ * Sets out_requested_reply to FALSE (without setting error) if the message is
+ * not an expected reply.
  *
- * Returns FALSE with the error set if processing fails, for example on OOM.
+ * Returns FALSE with the error set if processing fails, for example on OOM;
+ * returns TRUE otherwise.
  */
 dbus_bool_t
 bus_connections_check_reply (BusConnections *connections,
@@ -2163,6 +2165,7 @@ bus_connections_check_reply (BusConnections *connections,
                              DBusConnection *sending_reply,
                              DBusConnection *receiving_reply,
                              DBusMessage    *reply,
+                             dbus_bool_t    *out_requested_reply,
                              DBusError      *error)
 {
   CheckPendingReplyData *cprd;
@@ -2171,11 +2174,18 @@ bus_connections_check_reply (BusConnections *connections,
   
   _dbus_assert (sending_reply != NULL);
   _dbus_assert (receiving_reply != NULL);
+  _dbus_assert (out_requested_reply != NULL);
+
+  /* Fail-safe default */
+  *out_requested_reply = FALSE;
 
   reply_serial = _dbus_message_get_reply_serial_if_reply (reply);
 
   if (reply_serial == 0)
-    return FALSE;
+    {
+      *out_requested_reply = FALSE;
+      return TRUE;
+    }
 
   link = bus_expire_list_get_first_link (connections->pending_replies);
   while (link != NULL)
@@ -2197,8 +2207,8 @@ bus_connections_check_reply (BusConnections *connections,
   if (link == NULL)
     {
       _dbus_verbose ("No pending reply expected\n");
-
-      return FALSE;
+      *out_requested_reply = FALSE;
+      return TRUE;
     }
 
   cprd = dbus_new0 (CheckPendingReplyData, 1);
@@ -2225,6 +2235,7 @@ bus_connections_check_reply (BusConnections *connections,
                           link);
   
   _dbus_assert (!bus_expire_list_contains_item (connections->pending_replies, link->data));
+  *out_requested_reply = TRUE;
 
   return TRUE;
 }
