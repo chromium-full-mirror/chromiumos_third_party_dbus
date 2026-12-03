@@ -1,7 +1,35 @@
 dbus 1.16.5 (UNRELEASED)
 ========================
 
-Bug fixes:
+Security fixes:
+
+• In libdbus, do not accept signals or method calls as being replies to
+  a method call.
+  On the system bus, an attacker could send forged replies to a method call
+  made by system services that use an older version of libdbus, causing
+  authorization bypass (for example bypassing polkit). In some
+  system services this was exploitable for root privilege escalation.
+  Thanks to Ryosuke Iwahashi, Ikotas Labs.
+  (dbus#595, CVE-2026-143951)
+
+Denial-of-service fixes:
+
+• In dbus-daemon, also do not accept signals or method calls as being
+  replies to a method call, related to CVE-2026-143951.
+  When `dbus-daemon --system` is used as the system bus, an attacker could
+  send forged replies to a method call made by system services
+  (even if the system service does not use libdbus itself), causing a
+  subsequent legitimate reply to be rejected.
+  (dbus#596, CVE-2026-143952)
+
+  · Please note that this change does not affect the session bus, because
+    the session bus is not designed to be a security boundary. If a
+    sandboxing framework makes the session bus available to a sandboxed
+    application, then it is responsible for preventing the sandboxed
+    application from sending unrequested replies, for example by using
+    a version of xdg-dbus-proxy that is not vulnerable to CVE-2026-94422.
+
+Other bug fixes:
 
 • Fix the Meson build on Solaris derivatives such as illumos
   (dbus#557, dbus#594; Alan Coopersmith, Jonathan Perkins, Niclas Rosenvik)
