@@ -8,7 +8,6 @@
 
 static DBusLoop *loop;
 static dbus_bool_t already_quit = FALSE;
-static dbus_bool_t hello_from_self_reply_received = FALSE;
 
 static void
 quit (void)
@@ -116,8 +115,6 @@ check_hello_from_self_reply (DBusPendingCall *pcall,
   else
      die ("Unexpected message received");
 
-  hello_from_self_reply_received = TRUE;
-  
   dbus_message_unref (reply);
   dbus_message_unref (echo_message);
   dbus_pending_call_unref (pcall);
