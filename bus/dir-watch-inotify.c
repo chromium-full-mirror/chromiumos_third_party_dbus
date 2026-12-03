@@ -72,7 +72,7 @@ _handle_inotify_watch (DBusWatch *passed_watch, unsigned int flags, void *data)
     _dbus_verbose ("Error reading inotify event: buffer too small\n");
   else
     {
-      _dbus_verbose ("Sending SIGHUP signal on reception of %ld inotify event(s)\n", (long) ret);
+      _dbus_verbose ("Sending SIGHUP signal on reception of %ld bytes of inotify events\n", (long) ret);
       (void) kill (_dbus_getpid (), SIGHUP);
     }
 
