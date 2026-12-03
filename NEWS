@@ -131,7 +131,7 @@ Denial-of-service fixes:
   in which a local `AF_UNIX` client could send unexpected file descriptors
   to the system bus, which would have been ignored but not closed.
   Thanks to AISLE in partnership with Red Hat.
-  (dbus#588, RHEL-239934, CVE ID pending; Simon McVittie, David King)
+  (dbus#588, CVE-2026-129257, RHEL-239934; Simon McVittie, David King)
 
 • On platforms where poll() is emulated using select() (in practice this
   is believed to mean macOS and Interix), prevent a denial-of-service in
@@ -139,7 +139,7 @@ Denial-of-service fixes:
   polled, and harden it against busy-looping if an invalid file descriptor
   was polled.
   Thanks to AISLE in partnership with Red Hat.
-  (dbus#584, RHEL-239610, CVE ID pending; Simon McVittie)
+  (dbus#584, CVE-2026-128885, RHEL-239610; Simon McVittie)
 
 • In servers listening on the `nonce-tcp:` transport, do not allow a client
   to make the server block for more than 1 second.
