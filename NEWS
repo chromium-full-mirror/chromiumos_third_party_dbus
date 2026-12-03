@@ -91,6 +91,10 @@ Bug fixes:
 • Fix the Meson build on Solaris derivatives such as illumos
   (dbus#557; Alan Coopersmith, Jonathan Perkins)
 
+• Fix compiler warnings
+  (dbus!614;
+  Simon McVittie)
+
 Tests and CI:
 
 • On Linux, if a test fails because a file descriptor was leaked,
