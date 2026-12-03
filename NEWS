@@ -1,7 +1,10 @@
 dbus 1.16.5 (UNRELEASED)
 ========================
 
-…
+Bug fixes:
+
+• Fix the Meson build on Solaris derivatives such as illumos
+  (dbus#557, dbus#594; Alan Coopersmith, Jonathan Perkins, Niclas Rosenvik)
 
 dbus 1.16.4 (2026-11-12)
 ========================
