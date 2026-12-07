@@ -73,6 +73,37 @@ Enhancements:
 • Build system cleanup
   (dbus!552, Alyssa Ross)
 
+Other bug fixes:
+
+• Fix static linking to libaudit and cap-ng
+  (dbus!553, Alyssa Ross)
+
+• When installed with Meson as uid 0 on Unix, make the permissions of
+  the dbus-daemon-launch-helper consistent with those suggested when
+  installing into a DESTDIR (04750), which are used in distributions in
+  practice. Distributions and sysadmins can still set narrower permissions
+  (04110) if desired.
+  (dbus#575, Simon McVittie)
+
+• On FreeBSD, fix the build when assertions are enabled
+  (dbus!527, Gleb Popov)
+
+• Fix compiler warnings
+  (dbus!614;
+  Simon McVittie)
+
+Tests and CI:
+
+• On Linux, if a test fails because a file descriptor was leaked,
+  log the file descriptor's filename or type as a hint to aid debugging
+  (dbus!503, Simon McVittie)
+
+• Consistently pair `g_strdup_printf()` with `g_free`
+  (dbus!537, GermanAizek)
+
+dbus 1.16.6 (2026-12-08)
+========================
+
 Security fixes:
 
 • In libdbus, do not accept signals or method calls as being replies to
@@ -103,34 +134,8 @@ Denial-of-service fixes:
 
 Other bug fixes:
 
-• Fix static linking to libaudit and cap-ng
-  (dbus!553, Alyssa Ross)
-
-• When installed with Meson as uid 0 on Unix, make the permissions of
-  the dbus-daemon-launch-helper consistent with those suggested when
-  installing into a DESTDIR (04750), which are used in distributions in
-  practice. Distributions and sysadmins can still set narrower permissions
-  (04110) if desired.
-  (dbus#575, Simon McVittie)
-
-• On FreeBSD, fix the build when assertions are enabled
-  (dbus!527, Gleb Popov)
-
 • Fix the Meson build on Solaris derivatives such as illumos
-  (dbus#557; Alan Coopersmith, Jonathan Perkins)
-
-• Fix compiler warnings
-  (dbus!614;
-  Simon McVittie)
-
-Tests and CI:
-
-• On Linux, if a test fails because a file descriptor was leaked,
-  log the file descriptor's filename or type as a hint to aid debugging
-  (dbus!503, Simon McVittie)
-
-• Consistently pair `g_strdup_printf()` with `g_free`
-  (dbus!537, GermanAizek)
+  (dbus#557, dbus#594; Alan Coopersmith, Jonathan Perkins, Niclas Rosenvik)
 
 dbus 1.16.4 (2026-11-12)
 ========================
