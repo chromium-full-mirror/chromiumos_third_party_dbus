@@ -1206,6 +1206,7 @@ dbus_message_set_reply_serial (DBusMessage   *message,
  *
  * @param message the message
  * @returns the reply serial or 0
+ * @ingroup DBusMessageInternals
  */
 dbus_uint32_t
 _dbus_message_get_reply_serial_if_reply (DBusMessage *message)
