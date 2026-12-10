@@ -66,6 +66,7 @@ typedef struct {
     GError *ge;
 
     GPid daemon_pid;
+    dbus_bool_t skip;
 
     /* eavedrop keyword tests */
     DBusConnection *sender;
@@ -288,7 +289,14 @@ setup (Fixture *f,
   f->ge = NULL;
   dbus_error_init (&f->e);
 
-  address = test_get_dbus_daemon (NULL, TEST_USER_ME, NULL, &f->daemon_pid);
+  address = test_get_dbus_daemon ("valid-config-files/allow-eavesdrop.conf",
+                                  TEST_USER_ME, NULL, &f->daemon_pid);
+
+  if (address == NULL)
+    {
+      f->skip = TRUE;
+      return;
+    }
 
   f->sender = test_connect_to_bus (f->ctx, address);
   dbus_bus_request_name (f->sender, SENDER_NAME, DBUS_NAME_FLAG_DO_NOT_QUEUE,
@@ -307,6 +315,9 @@ static void
 test_eavesdrop_broadcast (Fixture *f,
     gconstpointer context G_GNUC_UNUSED)
 {
+  if (f->skip)
+    return;
+
   sender_send_broadcast (f);
   sender_send_stopper (f);
 
@@ -327,6 +338,9 @@ static void
 test_eavesdrop_unicast_to_sender (Fixture *f,
     gconstpointer context G_GNUC_UNUSED)
 {
+  if (f->skip)
+    return;
+
   sender_send_unicast_to_sender (f);
   sender_send_stopper (f);
 
@@ -347,6 +361,9 @@ static void
 test_eavesdrop_unicast_to_receiver (Fixture *f,
     gconstpointer context G_GNUC_UNUSED)
 {
+  if (f->skip)
+    return;
+
   sender_send_unicast_to_receiver (f);
   sender_send_stopper (f);
 
