@@ -296,6 +296,7 @@ _dbus_message_remove_unknown_fields (DBusMessage *message)
  *
  * @param message the message
  * @param serial the serial
+ * @ingroup DBusMessage
  */
 void 
 dbus_message_set_serial (DBusMessage   *message,
@@ -426,6 +427,7 @@ _dbus_message_remove_counter (DBusMessage  *message,
  * called externally, for applications wrapping D-Bus in another protocol.
  *
  * @param message the message to lock.
+ * @ingroup DBusMessage
  */
 void
 dbus_message_lock (DBusMessage  *message)
@@ -750,6 +752,8 @@ _dbus_message_real_iter_zero (DBusMessageRealIter *iter)
  * Initialize iter as if with #DBUS_MESSAGE_ITER_INIT_CLOSED. The only valid
  * operation for such an iterator is
  * dbus_message_iter_abandon_container_if_open(), which does nothing.
+ *
+ * @ingroup DBusMessage
  */
 void
 dbus_message_iter_init_closed (DBusMessageIter *iter)
@@ -1206,6 +1210,7 @@ dbus_message_set_reply_serial (DBusMessage   *message,
  *
  * @param message the message
  * @returns the reply serial or 0
+ * @ingroup DBusMessageInternals
  */
 dbus_uint32_t
 _dbus_message_get_reply_serial_if_reply (DBusMessage *message)
@@ -4966,6 +4971,7 @@ static DBusDataSlotAllocator slot_allocator =
  *
  * @param slot_p address of a global variable storing the slot
  * @returns #FALSE on failure (no memory)
+ * @ingroup DBusMessage
  */
 dbus_bool_t
 dbus_message_allocate_data_slot (dbus_int32_t *slot_p)
@@ -4984,6 +4990,7 @@ dbus_message_allocate_data_slot (dbus_int32_t *slot_p)
  * passed-in slot reaches 0, it is set to -1.
  *
  * @param slot_p address storing the slot to deallocate
+ * @ingroup DBusMessage
  */
 void
 dbus_message_free_data_slot (dbus_int32_t *slot_p)
@@ -5005,6 +5012,7 @@ dbus_message_free_data_slot (dbus_int32_t *slot_p)
  * @param data the data to store
  * @param free_data_func finalizer function for the data
  * @returns #TRUE if there was enough memory to store the data
+ * @ingroup DBusMessage
  */
 dbus_bool_t
 dbus_message_set_data (DBusMessage     *message,
@@ -5041,6 +5049,7 @@ dbus_message_set_data (DBusMessage     *message,
  * @param message the message
  * @param slot the slot to get data from
  * @returns the data, or #NULL if not found
+ * @ingroup DBusMessage
  */
 void*
 dbus_message_get_data (DBusMessage   *message,
@@ -5069,6 +5078,7 @@ dbus_message_get_data (DBusMessage   *message,
  *   anything else    -> DBUS_MESSAGE_TYPE_INVALID
  * @endcode
  *
+ * @ingroup DBusMessage
  */
 int
 dbus_message_type_from_string (const char *type_str)
@@ -5097,6 +5107,7 @@ dbus_message_type_from_string (const char *type_str)
  *   DBUS_MESSAGE_TYPE_INVALID        -> "invalid"
  * @endcode
  *
+ * @ingroup DBusMessage
  */
 const char *
 dbus_message_type_to_string (int type)
@@ -5127,6 +5138,7 @@ dbus_message_type_to_string (int type)
  * @param marshalled_data_p the location to save the marshalled form to
  * @param len_p the location to save the length of the marshalled form to
  * @returns #FALSE if there was not enough memory
+ * @ingroup DBusMessage
  */
 dbus_bool_t
 dbus_message_marshal (DBusMessage  *msg,
@@ -5189,6 +5201,7 @@ dbus_message_marshal (DBusMessage  *msg,
  * @param len the length of str
  * @param error the location to save errors to
  * @returns #NULL if there was an error
+ * @ingroup DBusMessage
  */
 DBusMessage *
 dbus_message_demarshal (const char *str,
@@ -5255,6 +5268,7 @@ dbus_message_demarshal (const char *str,
  * @param buf data to be marshalled
  * @param len the length of @p buf
  * @returns -1 if there was no valid data to be demarshalled, 0 if there wasn't enough data to determine how much should be demarshalled. Otherwise returns the number of bytes to be demarshalled
+ * @ingroup DBusMessage
  * 
  */
 int 
@@ -5316,6 +5330,7 @@ dbus_message_demarshal_bytes_needed(const char *buf,
  *
  * @param message the message
  * @param allow #TRUE if interactive authorization is acceptable
+ * @ingroup DBusMessage
  */
 void
 dbus_message_set_allow_interactive_authorization (DBusMessage *message,
@@ -5334,6 +5349,7 @@ dbus_message_set_allow_interactive_authorization (DBusMessage *message,
  * dbus_message_set_allow_interactive_authorization() has been set.
  *
  * @param message the message
+ * @ingroup DBusMessage
  */
 dbus_bool_t
 dbus_message_get_allow_interactive_authorization (DBusMessage *message)
